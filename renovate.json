@@ -10,6 +10,18 @@
         "digest"
       ],
       "automerge": true
+    },
+    {
+      "description": "Skip Maven artifacts built by this repository's reactor",
+      "matchManagers": ["maven"],
+      "matchPackageNames": [
+        "com.siriusxi.ms.store:store-api",
+        "com.siriusxi.ms.store:store-build-chassis",
+        "com.siriusxi.ms.store:store-cloud-chassis",
+        "com.siriusxi.ms.store:store-service-chassis",
+        "com.siriusxi.ms.store:store-utils"
+      ],
+      "enabled": false
     }
   ],
   "labels": ["dependencies"],
