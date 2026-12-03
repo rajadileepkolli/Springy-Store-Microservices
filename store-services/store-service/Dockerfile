@@ -1,7 +1,7 @@
 #### Start of builder image
 # ------------------------
 # Builder stage to prepare application for final image
-FROM openjdk:21-slim-buster as builder
+FROM eclipse-temurin:21-jdk-noble AS builder
 WORKDIR temp
 
 # Could be set to different jar file location
@@ -16,8 +16,7 @@ RUN java -Djarmode=layertools -jar --enable-preview application.jar extract
 
 #### Start of actual image
 # ------------------------
-# Build image based on latest JDK 15 base image, based on latest debian buster OS
-FROM openjdk:21-slim-buster
+FROM eclipse-temurin:21-jdk-noble
 
 # Set image information, but could be set to different location from command line
 ARG IMAGE_VERSION="0.0.1-SNAPSHOT"
@@ -27,7 +26,7 @@ ARG MAINTAINER="Mohamed Taman <mohamed.taman@gmail.com>"
 LABEL version=${IMAGE_VERSION} name=${IMAGE_NAME} maintainer=${MAINTAINER}
 
 # Limiting security access to not user root user
-RUN addgroup siriusxi && useradd -g siriusxi -ms /bin/bash taman
+RUN groupadd siriusxi && useradd -g siriusxi -ms /bin/bash taman
 
 # Setting user to current created user
 USER taman
