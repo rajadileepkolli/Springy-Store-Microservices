@@ -26,7 +26,7 @@ ARG MAINTAINER="Mohamed Taman <mohamed.taman@gmail.com>"
 LABEL version=${IMAGE_VERSION} name=${IMAGE_NAME} maintainer=${MAINTAINER}
 
 # Limiting security access to not user root user
-RUN addgroup siriusxi && useradd -g siriusxi -ms /bin/bash taman
+RUN groupadd siriusxi && useradd -g siriusxi -ms /bin/bash taman
 
 # Setting user to current created user
 USER taman
