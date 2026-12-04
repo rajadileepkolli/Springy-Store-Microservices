@@ -1,6 +1,12 @@
 {
   "extends": ["config:recommended"],
   "forkProcessing": "enabled",
+  "hostRules": [
+    {
+      "matchHost": "repo.maven.apache.org",
+      "maxRequestsPerSecond": 2
+    }
+  ],
   "packageRules": [
     {
       "matchUpdateTypes": [
