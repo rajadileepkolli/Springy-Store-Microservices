@@ -18,8 +18,8 @@
       "automerge": true
     },
     {
-      "description": "Skip Maven artifacts built by this repository's reactor",
-      "matchManagers": ["maven"],
+      "description": "Skip registry lookups for Maven artifacts built in this repository",
+      "matchDatasources": ["maven"],
       "matchPackageNames": [
         "com.siriusxi.ms.store:store-api",
         "com.siriusxi.ms.store:store-build-chassis",
